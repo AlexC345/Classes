@@ -2,7 +2,7 @@
 #include <cstring>
 #include "music.h"
 using namespace std;
-
+//constructor
 music::music(char* inputTitle, char* inputArtist, int inputYear, int inputDuration, char* inputPublisher):media(inputTitle, inputYear){
 	artist = new char[80];
 	strcpy(artist, inputArtist);
@@ -10,12 +10,12 @@ music::music(char* inputTitle, char* inputArtist, int inputYear, int inputDurati
 	publisher = new char[80];
 	strcpy(publisher, inputPublisher);
 }
-
-~music::music(){
+//destructor
+music::~music(){
 	delete artist;
 	delete publisher;
 }
-
+//extra functions
 char* music::getArtist(){
 	return artist;
 }
@@ -29,13 +29,18 @@ int music::getDuration(){
 }
 
 void music::setDuration(int inputDuration){
-	duration = inputDuration
+	duration = inputDuration;
 }
 
-float music::getPublisher(){
+char* music::getPublisher(){
 	return publisher;
 }
 
-void music::setRating(float inputPublisher){
+void music::setPublisher(char* inputPublisher){
 	strcpy(publisher, inputPublisher);
 }
+//print function
+void music::print(){
+        cout << "Title: " << title << "    Artist: " << artist << "    Year: " << year << "    Duration: " << duration << "    Publisher: " << publisher << endl;
+}
+

@@ -2,18 +2,18 @@
 #include <cstring>
 #include "movie.h"
 using namespace std;
-
+//constructor
 movie::movie(char* inputTitle, char* inputDirector, int inputYear, int inputDuration, float inputRating):media(inputTitle, inputYear){
 	director = new char[80];
-	strcpy(diector, inputDirector);
+	strcpy(director, inputDirector);
 	duration = inputDuration;
 	rating = inputRating;
 }
-
-~movie::movie(){
+//destructor
+movie::~movie(){
 	delete director;
 }
-
+//extra functions
 char* movie::getDirector(){
 	return director;
 }
@@ -27,7 +27,7 @@ int movie::getDuration(){
 }
 
 void movie::setDuration(int inputDuration){
-	duration = inputDuration
+	duration = inputDuration;
 }
 
 float movie::getRating(){
@@ -36,4 +36,8 @@ float movie::getRating(){
 
 void movie::setRating(float inputRating){
 	rating = inputRating;
+}
+//print function
+void movie::print(){
+	cout << "Title: " << title << "    Director: " << director << "    Year: " << year << "    Duration: " << duration << "    Rating: " << rating << endl;
 }
